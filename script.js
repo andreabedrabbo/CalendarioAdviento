@@ -11,22 +11,13 @@ const EXTENSION_TAPITAS = ".jpg";
 // =========================================================================
 // 2. CONTENIDO DE LOS 24 DÍAS (EDITA AQUÍ TUS MENSAJES, FOTOS Y ENLACES)
 // =========================================================================
-// Propiedades disponibles por día:
-// - dia: Número del 1 al 24
-// - titulo: Título que aparece dentro de la tarjeta
-// - mensaje: Tu dedicatoria (puedes usar saltos de línea normales)
-// - imagenSorpresa: (Opcional) Ruta a una foto o dibujo interior, ej. "img/sorpresa-3.jpg"
-// - vale: (Opcional) Si lo llenas, crea un cupón oficial canjeable con borde punteado
-// - textoBoton: (Opcional) Texto del botón de enlace
-// - urlBoton: (Opcional) Link a Spotify, YouTube, Google Drive o WhatsApp
-
 const sorpresas = [
   {
     dia: 1,
     titulo: "Bienvenida + Nuestra Playlist 🎶",
     mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario especialmente para ti. Cada día hasta Nochebuena podrás abrir una tapita.\n\nPara empezar, armé esta playlist con canciones que me recuerdan a ti y a nuestros momentos juntos.",
     textoBoton: "Escuchar nuestra playlist 🎧",
-    urlBoton: "https://open.spotify.com/" // <-- Pega aquí el link de tu playlist
+    urlBoton: "https://open.spotify.com/"
   },
   {
     dia: 2,
@@ -38,7 +29,7 @@ const sorpresas = [
     dia: 3,
     titulo: "Viaje en el tiempo 📸",
     mensaje: "Esta fue una de nuestras primeras fotos juntos. Si supieras lo nerviosa y feliz que estaba ese día... No tenía idea de todo lo bonito que íbamos a construir.",
-    imagenSorpresa: "img/sorpresa-3.jpg" // <-- Pon aquí tu primera foto juntos
+    imagenSorpresa: "img/sorpresa-3.jpg"
   },
   {
     dia: 4,
@@ -50,7 +41,7 @@ const sorpresas = [
     titulo: "Reto exprés del día 😜",
     mensaje: "¡Alerta de misión! Mándame ahora mismo una selfie haciendo tu mejor cara chistosa para desbloquear un abrazo extra y muchos besos la próxima vez que nos veamos.",
     textoBoton: "Enviar mi foto por WhatsApp 📲",
-    urlBoton: "https://wa.me/" // <-- Opcional: pon https://wa.me/593TUNUMERO
+    urlBoton: "https://wa.me/"
   },
   {
     dia: 6,
@@ -62,14 +53,14 @@ const sorpresas = [
     dia: 7,
     titulo: "Un dibujito de nosotros 🎨",
     mensaje: "Intenté retratarnos a mi manera porque eres mi persona favorita en este mundo. Espero que te guste tanto como a mí me gustó hacerlo para ti.",
-    imagenSorpresa: "img/sorpresa-7.jpg" // <-- Pon aquí tu dibujo digital de ustedes
+    imagenSorpresa: "img/sorpresa-7.jpg"
   },
   {
     dia: 8,
     titulo: "Una canción con dedicatoria 💌",
     mensaje: "Cada vez que escucho esta canción pienso inmediatamente en ti, especialmente en la parte que dice:\n\n\"...\" (escribe aquí tu frase favorita de la canción).",
     textoBoton: "Escuchar la canción 🎵",
-    urlBoton: "https://www.youtube.com/" // <-- Pega aquí el link de la canción
+    urlBoton: "https://www.youtube.com/"
   },
   {
     dia: 9,
@@ -85,8 +76,8 @@ const sorpresas = [
   {
     dia: 11,
     titulo: "Recuerdo de un paseo especial 🌅",
-    mensaje: "Este día es uno de mis recuerdos favoritos contigo. Me encanta salir a conocer lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
-    imagenSorpresa: "img/sorpresa-11.jpg" // <-- Foto de un viaje o salida juntos
+    mensaje: "Este día es de mis recuerdos favoritos contigo. Me encanta salir a conocer lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
+    imagenSorpresa: "img/sorpresa-11.jpg"
   },
   {
     dia: 12,
@@ -103,7 +94,7 @@ const sorpresas = [
     dia: 14,
     titulo: "Galería de fotos prohibidas 🤫",
     mensaje: "Las fotos que jamás subiríamos a Instagram, pero que son las que más me hacen reír y las que más guardo con cariño.",
-    imagenSorpresa: "img/sorpresa-14.jpg" // <-- Collage o foto chistosa espontánea
+    imagenSorpresa: "img/sorpresa-14.jpg"
   },
   {
     dia: 15,
@@ -121,7 +112,7 @@ const sorpresas = [
     titulo: "Un mensaje secreto para ti 🎥",
     mensaje: "Grabé algo cortito especialmente para hoy porque quería recordarte cuánto te quiero de una forma diferente.",
     textoBoton: "Ver video / audio secreto 🎬",
-    urlBoton: "https://drive.google.com/" // <-- Sube un video/audio a Drive o YouTube oculto
+    urlBoton: "https://drive.google.com/"
   },
   {
     dia: 18,
@@ -133,7 +124,7 @@ const sorpresas = [
     dia: 19,
     titulo: "Un meme para alegrarte el día 🐱",
     mensaje: "Porque no todo tiene que ser cursilería... este literalmente somos nosotros.",
-    imagenSorpresa: "img/sorpresa-19.jpg" // <-- Pon aquí un meme o foto graciosa de gatitos
+    imagenSorpresa: "img/sorpresa-19.jpg"
   },
   {
     dia: 20,
@@ -164,16 +155,51 @@ const sorpresas = [
 ];
 
 // =========================================================================
-// 3. LÓGICA DEL CALENDARIO, FECHAS Y EFECTOS (NO NECESITAS EDITAR ESTO)
+// 3. DISEÑO DE TAMAÑOS Y POSICIONES DE LAS 24 PUERTAS (ESTILO BENTO)
 // =========================================================================
+// Tamaños disponibles:
+// - ""          -> Cuadro normal (1x1)
+// - "size-wide" -> Horizontal ancho (2x1)
+// - "size-tall" -> Vertical alto (1x2)
+// - "size-grand"-> Cuadro grande protagonista para el Día 24 (2x2)
 
-// Orden desordenado fijo para que parezca un calendario de adviento real
-const ORDEN_PUERTAS = [
-  14, 3, 21, 8, 19, 1,
-  12, 24, 5, 16, 9, 22,
-  2, 17, 11, 6, 23, 15,
-  4, 20, 7, 13, 18, 10
+const DISENO_PUERTAS = [
+  { dia: 14, tamano: "" },
+  { dia: 3,  tamano: "size-wide" },
+  { dia: 21, tamano: "" },
+  { dia: 8,  tamano: "size-tall" },
+  { dia: 19, tamano: "" },
+  { dia: 1,  tamano: "size-wide" },
+  { dia: 12, tamano: "" },
+  { dia: 5,  tamano: "" },
+  { dia: 16, tamano: "size-tall" },
+  { dia: 9,  tamano: "size-tall" },
+  { dia: 24, tamano: "size-grand" },
+  { dia: 22, tamano: "size-wide" },
+  { dia: 2,  tamano: "" },
+  { dia: 17, tamano: "" },
+  { dia: 11, tamano: "size-tall" },
+  { dia: 6,  tamano: "size-wide" },
+  { dia: 23, tamano: "" },
+  { dia: 15, tamano: "size-wide" },
+  { dia: 4,  tamano: "" },
+  { dia: 20, tamano: "" },
+  { dia: 7,  tamano: "" },
+  { dia: 13, tamano: "" },
+  { dia: 18, tamano: "" },
+  { dia: 10, tamano: "" }
 ];
+
+// SVG del moño / lacito central de regalo
+const BOW_SVG = `
+  <svg class="ribbon-bow" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 22C24 10 8 6 6 16C4 26 20 26 32 22Z" fill="rgba(255, 250, 238, 0.92)" stroke="#d4af37" stroke-width="1.6"/>
+    <path d="M32 22C40 10 56 6 58 16C60 26 44 26 32 22Z" fill="rgba(255, 250, 238, 0.92)" stroke="#d4af37" stroke-width="1.6"/>
+    <path d="M29 24L18 40L24 38L31 25Z" fill="rgba(243, 226, 179, 0.92)" stroke="#d4af37" stroke-width="1.3"/>
+    <path d="M35 24L46 40L40 38L33 25Z" fill="rgba(243, 226, 179, 0.92)" stroke="#d4af37" stroke-width="1.3"/>
+    <rect x="27" y="17" width="10" height="10" rx="3" fill="#fffdf7" stroke="#d4af37" stroke-width="1.7"/>
+  </svg>
+`;
 
 const STORAGE_KEY = "adviento_novio_abiertos_v1";
 let puertasAbiertas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -189,33 +215,26 @@ const soundToggleBtn = document.getElementById("sound-toggle");
 const testBanner = document.getElementById("test-mode-banner");
 const resetBtn = document.getElementById("reset-btn");
 
-// Mostrar herramientas de prueba si MODO_PRUEBA = true
 if (MODO_PRUEBA) {
   testBanner.classList.remove("hidden");
   resetBtn.classList.remove("hidden");
 }
 
-// Verificar si un día ya se puede abrir según la fecha real
 function estaDesbloqueado(dia) {
   if (MODO_PRUEBA) return true;
-
   const hoy = new Date();
-  const mes = hoy.getMonth(); // 11 = Diciembre (en JS enero es 0)
+  const mes = hoy.getMonth();
   const diaMes = hoy.getDate();
-
-  // Si ya es diciembre, permite abrir hasta el día actual (o todos si ya pasó el 24)
   if (mes === 11) {
     return dia <= diaMes;
   }
   return false;
 }
 
-// Actualizar contador de progreso
 function actualizarProgreso() {
   progressEl.textContent = `${puertasAbiertas.length} / 24`;
 }
 
-// Mostrar notificación flotante
 let toastTimeout;
 function mostrarToast(mensaje) {
   toastEl.textContent = mensaje;
@@ -226,7 +245,6 @@ function mostrarToast(mensaje) {
   }, 3200);
 }
 
-// Efectos de sonido sintetizados (no requieren archivos MP3 externos)
 function reproducirSonido(tipo) {
   if (!sonidoActivo) return;
   try {
@@ -234,7 +252,6 @@ function reproducirSonido(tipo) {
     const now = ctx.currentTime;
 
     if (tipo === "abrir") {
-      // Acorde mágico navideño suave
       const notas = [523.25, 659.25, 783.99, 1046.5];
       notas.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
@@ -249,7 +266,6 @@ function reproducirSonido(tipo) {
         osc.stop(now + idx * 0.07 + 0.65);
       });
     } else if (tipo === "bloqueado") {
-      // Toque grave suave
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "triangle";
@@ -262,30 +278,24 @@ function reproducirSonido(tipo) {
       osc.start(now);
       osc.stop(now + 0.22);
     }
-  } catch (e) {
-    // Ignorar si el navegador bloquea audio automático
-  }
+  } catch (e) {}
 }
 
-// Abrir ventana modal con el contenido del día
 function abrirModal(info) {
   document.getElementById("modal-day-badge").textContent = `Día ${info.dia} de Diciembre`;
   document.getElementById("modal-title").textContent = info.titulo;
   document.getElementById("modal-message").textContent = info.mensaje;
 
-  // Imagen interior opcional
   const imgWrapper = document.getElementById("modal-img-wrapper");
   const imgEl = document.getElementById("modal-img");
   if (info.imagenSorpresa) {
     imgEl.src = info.imagenSorpresa;
     imgWrapper.classList.remove("hidden");
-    // Si aún no has subido esa foto interior, oculta el marco automáticamente
     imgEl.onerror = () => imgWrapper.classList.add("hidden");
   } else {
     imgWrapper.classList.add("hidden");
   }
 
-  // Cupón / Vale opcional
   const voucherBox = document.getElementById("modal-voucher");
   const voucherText = document.getElementById("voucher-text");
   if (info.vale) {
@@ -295,7 +305,6 @@ function abrirModal(info) {
     voucherBox.classList.add("hidden");
   }
 
-  // Botón de enlace opcional
   const actionWrapper = document.getElementById("modal-action-wrapper");
   const actionBtn = document.getElementById("modal-btn");
   if (info.textoBoton && info.urlBoton) {
@@ -309,19 +318,17 @@ function abrirModal(info) {
   modalOverlay.classList.remove("hidden");
 }
 
-// Construir las 24 puertas en pantalla
 function renderizarCalendario() {
   gridEl.innerHTML = "";
 
-  ORDEN_PUERTAS.forEach((numeroDia) => {
+  DISENO_PUERTAS.forEach(({ dia: numeroDia, tamano }) => {
     const info = sorpresas.find((item) => item.dia === numeroDia);
     const desbloqueado = estaDesbloqueado(numeroDia);
     const yaAbierto = puertasAbiertas.includes(numeroDia);
 
     const doorWrapper = document.createElement("div");
-    doorWrapper.className = `door-wrapper ${yaAbierto ? "is-open" : ""}`;
+    doorWrapper.className = `door-wrapper ${tamano} ${yaAbierto ? "is-open" : ""}`.trim();
 
-    // Interior de la puerta
     const interior = document.createElement("div");
     interior.className = "door-interior";
     interior.innerHTML = `
@@ -329,24 +336,35 @@ function renderizarCalendario() {
       <span class="open-label">Día ${numeroDia}<br>Ver sorpresa</span>
     `;
 
-    // Tapita exterior con foto/dibujo
     const cover = document.createElement("div");
     cover.className = "door-cover";
 
     const img = document.createElement("img");
     img.src = `img/tapa-${numeroDia}${EXTENSION_TAPITAS}`;
     img.alt = `Día ${numeroDia}`;
-    // Si aún no existe la imagen de esta tapa, la oculta para mostrar el diseño navideño de fondo
     img.onerror = function () {
       this.style.display = "none";
     };
+
+    // Cinta y lacito de regalo encima de la foto
+    const ribbon = document.createElement("div");
+    ribbon.className = "door-ribbon";
+    ribbon.innerHTML = BOW_SVG;
 
     const badge = document.createElement("span");
     badge.className = "day-number";
     badge.textContent = numeroDia;
 
     cover.appendChild(img);
+    cover.appendChild(ribbon);
     cover.appendChild(badge);
+
+    if (numeroDia === 24) {
+      const grandTag = document.createElement("span");
+      grandTag.className = "grand-day-tag";
+      grandTag.textContent = "EL GRAN DÍA";
+      cover.appendChild(grandTag);
+    }
 
     if (!desbloqueado) {
       const lock = document.createElement("span");
@@ -358,12 +376,11 @@ function renderizarCalendario() {
     doorWrapper.appendChild(interior);
     doorWrapper.appendChild(cover);
 
-    // Evento al hacer clic en el cuadro
     doorWrapper.addEventListener("click", () => {
       if (!estaDesbloqueado(numeroDia)) {
         reproducirSonido("bloqueado");
         doorWrapper.classList.remove("shake");
-        void doorWrapper.offsetWidth; // Reinicia animación
+        void doorWrapper.offsetWidth;
         doorWrapper.classList.add("shake");
         mostrarToast(`🤫 ¡Aún no! Esta sorpresa se desbloquea el ${numeroDia} de diciembre 🎄`);
         return;
@@ -375,10 +392,8 @@ function renderizarCalendario() {
         doorWrapper.classList.add("is-open");
         actualizarProgreso();
         reproducirSonido("abrir");
-        // Pequeña pausa para que alcance a ver la puerta abrirse antes del modal
         setTimeout(() => abrirModal(info), 450);
       } else {
-        // Si ya estaba abierta, abre la sorpresa directamente
         abrirModal(info);
       }
     });
@@ -389,7 +404,6 @@ function renderizarCalendario() {
   actualizarProgreso();
 }
 
-// Eventos de cierre del modal y controles
 modalClose.addEventListener("click", () => modalOverlay.classList.add("hidden"));
 modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay) modalOverlay.classList.add("hidden");
@@ -456,6 +470,5 @@ function iniciarNieve() {
   animar();
 }
 
-// Inicializar todo
 renderizarCalendario();
 iniciarNieve();

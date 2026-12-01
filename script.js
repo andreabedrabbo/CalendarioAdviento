@@ -50,7 +50,7 @@ const sorpresas = [
     dia: 7,
     titulo: "Un dibujito de nosotros 🎨",
     mensaje: "Intenté retratarnos a mi manera porque eres mi persona favorita en este mundo. Espero que te guste tanto como a mí me gustó hacerlo para ti.",
-    imagenSorpresa: "img/sorpresa-7.jpg"
+    imagenSorpresa: " imagen-snoopy.jpg "
   },
   {
     dia: 8,

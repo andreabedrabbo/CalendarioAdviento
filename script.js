@@ -1,14 +1,8 @@
 // =========================================================================
 // 1. CONFIGURACIÓN PRINCIPAL
 // =========================================================================
-// Si quieres probar las cartas y vales hoy mismo antes de diciembre, cambia
-// temporalmente a "true" y luego regrésalo a "false" para el bloqueo real.
 const MODO_PRUEBA = false;
-
-// Si tus tapitas son .png en vez de .jpg, cambia esto a ".png"
 const EXTENSION_TAPITAS = ".jpg";
-
-// Iniciales que aparecen grabadas en el sello de lacre rojo de cada carta
 const INICIALES_SELLO = "A & ♥";
 
 // =========================================================================
@@ -158,7 +152,7 @@ const sorpresas = [
 ];
 
 // =========================================================================
-// 3. DISEÑO DE CUADRADOS NORMALES (1x1) Y GRANDES (2x2)
+// 3. SOLO CUADRADOS EXACTOS (20 NORMALES 1x1 + 4 GRANDES 2x2)
 // =========================================================================
 const DISENO_PUERTAS = [
   { dia: 14, tamano: "" },
@@ -201,7 +195,6 @@ const STORAGE_KEY = "adviento_novio_abiertos_v1";
 let puertasAbiertas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 let sonidoActivo = true;
 
-// Referencias al DOM
 const gridEl = document.getElementById("calendar-grid");
 const progressEl = document.getElementById("progress-count");
 const vouchersBtn = document.getElementById("vouchers-btn");
@@ -222,8 +215,8 @@ if (waxSealEl) {
 }
 
 if (MODO_PRUEBA) {
-  testBanner.classList.remove("hidden");
-  resetBtn.classList.remove("hidden");
+  testBanner?.classList.remove("hidden");
+  resetBtn?.classList.remove("hidden");
 }
 
 function estaDesbloqueado(dia) {
@@ -235,6 +228,11 @@ function estaDesbloqueado(dia) {
     return dia <= diaMes;
   }
   return false;
+}
+
+function esDiaDeHoy(dia) {
+  const hoy = new Date();
+  return hoy.getMonth() === 11 && hoy.getDate() === dia;
 }
 
 function obtenerValesDesbloqueados() {
@@ -334,6 +332,7 @@ function abrirModal(info) {
 }
 
 function abrirBaulVales() {
+  if (!vouchersModalOverlay || !vouchersListEl) return;
   const vales = obtenerValesDesbloqueados();
   vouchersListEl.innerHTML = "";
 
@@ -370,9 +369,10 @@ function renderizarCalendario() {
     const info = sorpresas.find((item) => item.dia === numeroDia);
     const desbloqueado = estaDesbloqueado(numeroDia);
     const yaAbierto = puertasAbiertas.includes(numeroDia);
+    const esHoy = esDiaDeHoy(numeroDia);
 
     const doorWrapper = document.createElement("div");
-    doorWrapper.className = `door-wrapper ${tamano} ${yaAbierto ? "is-open" : ""}`.trim();
+    doorWrapper.className = `door-wrapper ${tamano} ${yaAbierto ? "is-open" : ""} ${esHoy ? "is-today" : ""}`.trim();
 
     const interior = document.createElement("div");
     interior.className = "door-interior";
@@ -384,12 +384,17 @@ function renderizarCalendario() {
     const cover = document.createElement("div");
     cover.className = "door-cover";
 
+    const artFrame = document.createElement("div");
+    artFrame.className = "door-art-frame";
+
     const img = document.createElement("img");
     img.src = `img/tapa-${numeroDia}${EXTENSION_TAPITAS}`;
     img.alt = `Día ${numeroDia}`;
     img.onerror = function () {
       this.style.display = "none";
     };
+
+    artFrame.appendChild(img);
 
     const ribbon = document.createElement("div");
     ribbon.className = "door-ribbon";
@@ -399,7 +404,7 @@ function renderizarCalendario() {
     badge.className = "day-number";
     badge.textContent = numeroDia;
 
-    cover.appendChild(img);
+    cover.appendChild(artFrame);
     cover.appendChild(ribbon);
     cover.appendChild(badge);
 
@@ -448,22 +453,21 @@ function renderizarCalendario() {
   actualizarProgreso();
 }
 
-// Eventos de cierre de modales
 modalClose.addEventListener("click", () => modalOverlay.classList.add("hidden"));
 modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay) modalOverlay.classList.add("hidden");
 });
 
-vouchersBtn.addEventListener("click", abrirBaulVales);
-vouchersClose.addEventListener("click", () => vouchersModalOverlay.classList.add("hidden"));
-vouchersModalOverlay.addEventListener("click", (e) => {
+vouchersBtn?.addEventListener("click", abrirBaulVales);
+vouchersClose?.addEventListener("click", () => vouchersModalOverlay?.classList.add("hidden"));
+vouchersModalOverlay?.addEventListener("click", (e) => {
   if (e.target === vouchersModalOverlay) vouchersModalOverlay.classList.add("hidden");
 });
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     modalOverlay.classList.add("hidden");
-    vouchersModalOverlay.classList.add("hidden");
+    vouchersModalOverlay?.classList.add("hidden");
   }
 });
 
@@ -472,7 +476,7 @@ soundToggleBtn.addEventListener("click", () => {
   soundToggleBtn.textContent = sonidoActivo ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
 });
 
-resetBtn.addEventListener("click", () => {
+resetBtn?.addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
   puertasAbiertas = [];
   renderizarCalendario();

@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN PRINCIPAL
 // =========================================================================
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = True;
 const EXTENSION_TAPITAS = ".jpg";
 const INICIALES_SELLO = "A & ♥";
 

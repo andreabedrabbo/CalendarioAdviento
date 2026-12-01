@@ -1,15 +1,16 @@
 :root {
-  --bg-dark: #0d1f18;
-  --bg-forest: #153226;
-  --wine: #7d1d26;
-  --wine-light: #a32632;
-  --gold: #d4af37;
-  --gold-light: #f3dc8b;
+  --bg-emerald: #21784f;
+  --bg-pine: #145336;
+  --bg-deep: #0b3522;
+  --wine: #8c1d28;
+  --wine-light: #b82937;
+  --gold: #e0b841;
+  --gold-light: #fae392;
   --cream: #fcf7eb;
   --parchment-light: #fbf3e1;
   --parchment-dark: #efe0c1;
   --ink-brown: #382315;
-  --shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  --shadow: 0 14px 35px rgba(0, 0, 0, 0.48);
 }
 
 * {
@@ -20,11 +21,27 @@
 
 body {
   font-family: 'Quicksand', sans-serif;
-  background: radial-gradient(circle at top, #1d4233 0%, var(--bg-dark) 75%);
+  background:
+    radial-gradient(circle at 50% 8%, rgba(250, 227, 146, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 18% 35%, rgba(184, 41, 55, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at top, var(--bg-emerald) 0%, var(--bg-pine) 52%, var(--bg-deep) 100%);
   color: var(--cream);
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
+}
+
+/* Patrón sutil de arbolitos, bastones, galletas y estrellas en el fondo verde */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.09;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23fae392' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Arbolito --%3E%3Cpath d='M35 16 L22 36 H30 L19 52 H51 L40 36 H48 Z'/%3E%3Crect x='32' y='52' width='6' height='7'/%3E%3C!-- Baston de caramelo --%3E%3Cpath d='M118 52 V28 A9 9 0 0 1 136 28 V33'/%3E%3C!-- Galleta / Estrella --%3E%3Cpath d='M115 102 L119 111 L129 112 L121 119 L123 129 L115 124 L107 129 L109 119 L101 112 L111 111 Z'/%3E%3C!-- Regalo --%3E%3Crect x='24' y='105' width='22' height='20' rx='2'/%3E%3Cpath d='M35 105 V125 M24 114 H46'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 #snow-canvas {
@@ -48,31 +65,33 @@ body {
 
 .hero-badge {
   display: inline-block;
-  background: rgba(212, 175, 55, 0.18);
-  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, rgba(140, 29, 40, 0.72), rgba(184, 41, 55, 0.65));
+  border: 1.5px solid var(--gold);
   color: var(--gold-light);
-  padding: 0.35rem 1rem;
+  padding: 0.38rem 1.05rem;
   border-radius: 999px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.5px;
   margin-bottom: 0.75rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-size: clamp(2rem, 5vw, 3.15rem);
   color: var(--cream);
-  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 3px 14px rgba(6, 26, 17, 0.55);
   margin-bottom: 0.55rem;
 }
 
 .subtitle {
-  font-size: 1.02rem;
-  color: #e2dfd5;
+  font-size: 1.03rem;
+  color: #f2efe4;
   max-width: 600px;
   margin: 0 auto 1.3rem;
   line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(6, 26, 17, 0.45);
 }
 
 .controls-bar {
@@ -85,14 +104,15 @@ body {
 
 .progress-pill,
 .icon-btn {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(11, 53, 34, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(224, 184, 65, 0.6);
   color: var(--cream);
-  padding: 0.5rem 1rem;
+  padding: 0.52rem 1.05rem;
   border-radius: 12px;
   font-size: 0.92rem;
   font-family: inherit;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .icon-btn {
@@ -101,14 +121,14 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(212, 175, 55, 0.22);
-  border-color: var(--gold);
+  background: rgba(140, 29, 40, 0.78);
+  border-color: var(--gold-light);
   transform: translateY(-1px);
 }
 
 .test-banner {
   margin-top: 1rem;
-  background: rgba(212, 175, 55, 0.2);
+  background: rgba(11, 53, 34, 0.75);
   border: 1px dashed var(--gold);
   color: var(--gold-light);
   padding: 0.65rem 1rem;
@@ -134,7 +154,6 @@ body {
   gap: 1rem;
 }
 
-/* Cuadrados grandes (2x2) para días destacados */
 .size-large,
 .size-grand {
   grid-column: span 2;
@@ -171,7 +190,7 @@ body {
   border-radius: 16px;
   background: radial-gradient(circle, #fff8e7 0%, #ebd5a0 100%);
   border: 2px solid var(--gold);
-  box-shadow: inset 0 0 20px rgba(125, 29, 38, 0.25);
+  box-shadow: inset 0 0 20px rgba(140, 29, 40, 0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -200,7 +219,7 @@ body {
   padding: 5px;
   overflow: hidden;
   border: 2.5px solid var(--gold);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 8px 20px rgba(6, 26, 17, 0.42);
   transform-origin: left center;
   transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1), box-shadow 0.3s ease;
   background: linear-gradient(145deg, #fdf8ec 0%, #ead8b1 100%);
@@ -213,10 +232,9 @@ body {
 
 .size-grand .door-cover {
   border: 3px solid var(--gold-light);
-  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 28px rgba(250, 227, 146, 0.45);
 }
 
-/* Marco interno que encuadra cada ilustración de Snoopy */
 .door-art-frame {
   position: relative;
   width: 100%;
@@ -238,7 +256,7 @@ body {
 }
 
 .door-wrapper:hover:not(.is-open) .door-cover {
-  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 26px rgba(250, 227, 146, 0.55);
   border-color: var(--gold-light);
 }
 
@@ -254,20 +272,20 @@ body {
 /* Destello suave en la puerta que corresponde al día de hoy */
 @keyframes todayPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(243, 220, 139, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 0 rgba(250, 227, 146, 0.75), 0 8px 20px rgba(0, 0, 0, 0.35);
   }
   50% {
-    box-shadow: 0 0 18px 4px rgba(243, 220, 139, 0.8), 0 10px 24px rgba(212, 175, 55, 0.5);
+    box-shadow: 0 0 20px 5px rgba(250, 227, 146, 0.9), 0 10px 24px rgba(224, 184, 65, 0.55);
   }
 }
 
 .door-wrapper.is-today:not(.is-open) .door-cover {
-  border-color: #fff3c4;
+  border-color: #fff4c2;
   animation: todayPulse 2.4s infinite ease-in-out;
 }
 
 /* =========================================================================
-   LACITO Y CINTAS DE REGALO (SIN CAMBIOS)
+   LACITO Y CINTAS DE REGALO
    ========================================================================= */
 .door-ribbon {
   position: absolute;
@@ -345,8 +363,8 @@ body {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(13, 31, 24, 0.9);
-  border: 1.5px solid var(--gold);
+  background: var(--wine);
+  border: 1.5px solid var(--gold-light);
   color: var(--gold-light);
   font-size: 0.66rem;
   font-weight: 700;
@@ -364,7 +382,7 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(13, 31, 24, 0.9);
+  background: rgba(11, 53, 34, 0.92);
   border: 1.5px solid var(--gold);
   color: var(--gold-light);
   font-family: 'Playfair Display', serif;
@@ -390,7 +408,7 @@ body {
   position: absolute;
   bottom: 9px;
   right: 9px;
-  background: rgba(13, 31, 24, 0.78);
+  background: rgba(11, 53, 34, 0.82);
   color: #fff;
   font-size: 0.72rem;
   padding: 3px 6px;
@@ -417,7 +435,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 17, 13, 0.84);
+  background: rgba(7, 25, 17, 0.84);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -444,7 +462,7 @@ body {
   overflow-y: auto;
   border-radius: 18px;
   border: 2.5px solid #c59b48;
-  outline: 1px solid rgba(125, 29, 38, 0.25);
+  outline: 1px solid rgba(140, 29, 40, 0.25);
   outline-offset: -8px;
   box-shadow:
     inset 0 0 42px rgba(158, 118, 64, 0.28),
@@ -470,7 +488,7 @@ body {
   height: 66px;
   margin: 0 auto 0.85rem;
   border-radius: 52% 48% 46% 54% / 54% 46% 52% 48%;
-  background: radial-gradient(circle at 32% 28%, #b82935 0%, #86151f 58%, #540910 100%);
+  background: radial-gradient(circle at 32% 28%, #c42b38 0%, #8c1520 58%, #540910 100%);
   border: 3px solid #6b0f17;
   box-shadow:
     inset 0 2px 5px rgba(255, 225, 225, 0.32),
@@ -503,7 +521,7 @@ body {
   position: absolute;
   top: 14px;
   right: 16px;
-  background: rgba(125, 29, 38, 0.12);
+  background: rgba(140, 29, 40, 0.12);
   border: none;
   color: var(--wine);
   width: 34px;
@@ -525,7 +543,7 @@ body {
   text-align: center;
   margin-bottom: 1.1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px dashed rgba(125, 29, 38, 0.25);
+  border-bottom: 1px dashed rgba(140, 29, 40, 0.25);
 }
 
 .day-badge {
@@ -596,7 +614,7 @@ body {
   font-family: 'Playfair Display', serif;
   font-size: 1.12rem;
   font-weight: 700;
-  color: var(--bg-dark);
+  color: var(--bg-deep);
   margin-bottom: 0.45rem;
 }
 
@@ -620,13 +638,13 @@ body {
   padding: 0.75rem 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--gold);
-  box-shadow: 0 5px 15px rgba(125, 29, 38, 0.35);
+  box-shadow: 0 5px 15px rgba(140, 29, 40, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .action-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(125, 29, 38, 0.45);
+  box-shadow: 0 8px 20px rgba(140, 29, 40, 0.45);
 }
 
 /* =========================================================================
@@ -668,7 +686,7 @@ body {
 .voucher-item-status {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--bg-forest);
+  color: var(--bg-pine);
 }
 
 .voucher-item-title {
@@ -732,14 +750,14 @@ body {
   text-align: center;
   padding: 1.5rem 1rem 2.5rem;
   font-size: 0.9rem;
-  color: rgba(252, 247, 235, 0.75);
+  color: rgba(252, 247, 235, 0.85);
 }
 
 .reset-btn {
   margin-top: 0.7rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.75);
   padding: 0.35rem 0.8rem;
   border-radius: 8px;
   font-size: 0.78rem;

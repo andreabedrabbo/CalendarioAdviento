@@ -484,8 +484,227 @@ resetBtn?.addEventListener("click", () => {
 });
 
 // =========================================================================
-// 4. ANIMACIÓN SUAVE DE NIEVE EN CANVAS
+// 4. LLUVIA NAVIDEÑA: POCA NIEVE + GRINCH + ARBOLITOS + BASTONES + GALLETAS
 // =========================================================================
+function dibujarGrinch(ctx, size) {
+  const s = size / 40;
+  ctx.save();
+  ctx.scale(s, s);
+
+  // Carita verde estilo pera del Grinch
+  ctx.beginPath();
+  ctx.moveTo(0, -11);
+  ctx.bezierCurveTo(10, -11, 12, -2, 15, 4);
+  ctx.bezierCurveTo(18, 10, 12, 17, 0, 17);
+  ctx.bezierCurveTo(-12, 17, -18, 10, -15, 4);
+  ctx.bezierCurveTo(-12, -2, -10, -11, 0, -11);
+  ctx.fillStyle = "#76cc38";
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = "#3f7d14";
+  ctx.stroke();
+
+  // Gorrito de Santa inclinado
+  ctx.beginPath();
+  ctx.moveTo(-11, -9);
+  ctx.quadraticCurveTo(2, -23, 16, -15);
+  ctx.lineTo(10, -8);
+  ctx.closePath();
+  ctx.fillStyle = "#d92b3a";
+  ctx.fill();
+
+  // Pompón blanco del gorro
+  ctx.beginPath();
+  ctx.arc(17, -14, 3.2, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  // Borde blanco peludito del gorro
+  ctx.beginPath();
+  ctx.roundRect(-12, -12, 24, 4.5, 2.5);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  // Ojos amarillos traviesos
+  ctx.fillStyle = "#ffe64d";
+  ctx.beginPath();
+  ctx.ellipse(-4.8, -1.5, 3.2, 2.1, -0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(4.8, -1.5, 3.2, 2.1, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Pupilas rojas/oscuras
+  ctx.fillStyle = "#9e1922";
+  ctx.beginPath();
+  ctx.arc(-4.5, -1.5, 1.2, 0, Math.PI * 2);
+  ctx.arc(4.5, -1.5, 1.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cejas fruncidas
+  ctx.beginPath();
+  ctx.moveTo(-8.5, -5.2);
+  ctx.lineTo(-1.5, -3);
+  ctx.moveTo(8.5, -5.2);
+  ctx.lineTo(1.5, -3);
+  ctx.strokeStyle = "#2d5c0d";
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  // Naricita
+  ctx.beginPath();
+  ctx.arc(0, 3, 1.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#3f7d14";
+  ctx.fill();
+
+  // Sonrisa pícara del Grinch
+  ctx.beginPath();
+  ctx.moveTo(-10, 7.5);
+  ctx.quadraticCurveTo(0, 14.5, 10, 7.5);
+  ctx.strokeStyle = "#2d5c0d";
+  ctx.lineWidth = 1.7;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function dibujarArbol(ctx, size) {
+  const s = size / 40;
+  ctx.save();
+  ctx.scale(s, s);
+
+  // Tronco
+  ctx.fillStyle = "#7a4b2a";
+  ctx.fillRect(-3.2, 11, 6.4, 6);
+
+  // 3 niveles de pino
+  const capas = [
+    { top: -14, bottom: -1, halfW: 9, color: "#34d178" },
+    { top: -6,  bottom: 6,  halfW: 12.5, color: "#27b564" },
+    { top: 1,   bottom: 12, halfW: 15.5, color: "#1d9450" }
+  ];
+  capas.forEach((c) => {
+    ctx.beginPath();
+    ctx.moveTo(0, c.top);
+    ctx.lineTo(c.halfW, c.bottom);
+    ctx.lineTo(-c.halfW, c.bottom);
+    ctx.closePath();
+    ctx.fillStyle = c.color;
+    ctx.fill();
+  });
+
+  // Estrellita dorada arriba
+  ctx.beginPath();
+  ctx.arc(0, -15.5, 3, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffd94a";
+  ctx.fill();
+
+  // Esferitas navideñas
+  const esferas = [
+    { x: -3, y: -3, color: "#ff4d5e" },
+    { x: 4,  y: 3,  color: "#ffd94a" },
+    { x: -5, y: 8,  color: "#ffffff" },
+    { x: 5,  y: 9,  color: "#ff4d5e" }
+  ];
+  esferas.forEach((e) => {
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = e.color;
+    ctx.fill();
+  });
+
+  ctx.restore();
+}
+
+function dibujarBaston(ctx, size) {
+  const s = size / 40;
+  ctx.save();
+  ctx.scale(s, s);
+
+  const trazoBaston = () => {
+    ctx.beginPath();
+    ctx.moveTo(-3, 14);
+    ctx.lineTo(-3, -6);
+    ctx.arc(4, -6, 7, Math.PI, 0, false);
+    ctx.lineTo(11, -3);
+  };
+
+  // Base blanca del bastón
+  trazoBaston();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 6.5;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  // Franjas rojas caramelo
+  trazoBaston();
+  ctx.strokeStyle = "#e63946";
+  ctx.lineWidth = 6.5;
+  ctx.setLineDash([4.5, 4.5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.restore();
+}
+
+function dibujarGalleta(ctx, size) {
+  const s = size / 40;
+  ctx.save();
+  ctx.scale(s, s);
+
+  ctx.fillStyle = "#c97e38";
+  ctx.strokeStyle = "#8a4f1b";
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = "round";
+
+  // Brazos y piernas
+  ctx.beginPath();
+  ctx.moveTo(-12, -1);
+  ctx.lineTo(12, -1);
+  ctx.moveTo(-5, 6);
+  ctx.lineTo(-7, 15);
+  ctx.moveTo(5, 6);
+  ctx.lineTo(7, 15);
+  ctx.strokeStyle = "#c97e38";
+  ctx.lineWidth = 5.5;
+  ctx.stroke();
+
+  // Cuerpo y cabecita
+  ctx.beginPath();
+  ctx.arc(0, 2, 6.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, -9, 6.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Ojitos y sonrisa de glaseado blanco
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(-2.2, -10, 1.1, 0, Math.PI * 2);
+  ctx.arc(2.2, -10, 1.1, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, -8, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  // Botoncitos de colores
+  ctx.fillStyle = "#e63946";
+  ctx.beginPath();
+  ctx.arc(0, 0.5, 1.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#2ecc71";
+  ctx.beginPath();
+  ctx.arc(0, 4.8, 1.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function iniciarNieve() {
   const canvas = document.getElementById("snow-canvas");
   const ctx = canvas.getContext("2d");
@@ -497,17 +716,35 @@ function iniciarNieve() {
     height = canvas.height = window.innerHeight;
   });
 
-  const copos = Array.from({ length: 65 }, () => ({
+  // Poca nieve suave (22 copos ligeros)
+  const copos = Array.from({ length: 22 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2.8 + 1,
-    speedY: Math.random() * 0.9 + 0.35,
-    speedX: Math.random() * 0.5 - 0.25,
-    opacity: Math.random() * 0.6 + 0.25
+    r: Math.random() * 2.4 + 1,
+    speedY: Math.random() * 0.7 + 0.3,
+    speedX: Math.random() * 0.4 - 0.2,
+    opacity: Math.random() * 0.55 + 0.25
+  }));
+
+  // Figuras navideñas cayendo (Grinch, arbolitos, bastones y galletas)
+  const tiposFiguras = ["grinch", "arbol", "baston", "galleta"];
+  const figuras = Array.from({ length: 20 }, (_, i) => ({
+    tipo: tiposFiguras[i % tiposFiguras.length],
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: Math.random() * 10 + 22,
+    speedY: Math.random() * 0.65 + 0.35,
+    swayOffset: Math.random() * Math.PI * 2,
+    swaySpeed: Math.random() * 0.015 + 0.008,
+    angle: (Math.random() - 0.5) * 0.4,
+    spin: (Math.random() - 0.5) * 0.008,
+    opacity: Math.random() * 0.25 + 0.65
   }));
 
   function animar() {
     ctx.clearRect(0, 0, width, height);
+
+    // 1. Copos de nieve ligeros
     copos.forEach((c) => {
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
@@ -524,6 +761,32 @@ function iniciarNieve() {
       if (c.x > width) c.x = 0;
       if (c.x < 0) c.x = width;
     });
+
+    // 2. Elementos navideños y Grinch cayendo
+    figuras.forEach((f) => {
+      f.y += f.speedY;
+      f.swayOffset += f.swaySpeed;
+      f.angle += f.spin;
+      const xActual = f.x + Math.sin(f.swayOffset) * 18;
+
+      ctx.save();
+      ctx.translate(xActual, f.y);
+      ctx.rotate(f.angle);
+      ctx.globalAlpha = f.opacity;
+
+      if (f.tipo === "grinch") dibujarGrinch(ctx, f.size);
+      else if (f.tipo === "arbol") dibujarArbol(ctx, f.size);
+      else if (f.tipo === "baston") dibujarBaston(ctx, f.size);
+      else if (f.tipo === "galleta") dibujarGalleta(ctx, f.size);
+
+      ctx.restore();
+
+      if (f.y > height + 30) {
+        f.y = -30;
+        f.x = Math.random() * width;
+      }
+    });
+
     requestAnimationFrame(animar);
   }
   animar();

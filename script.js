@@ -11,39 +11,39 @@ const INICIALES_SELLO = "A & ♥";
 const sorpresas = [
   {
     dia: 1,
-    titulo: "Bienvenida + Nuestra Playlist 🎶",
-    mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario especialmente para ti. Cada día hasta Nochebuena podrás abrir una tapita.\n\nPara empezar, armé esta playlist con canciones que me recuerdan a ti y a nuestros momentos juntos.",
-    textoBoton: "Escuchar nuestra playlist 🎧",
-    urlBoton: "https://open.spotify.com/"
+    titulo: "Nuestra canción, nuestro nuevo comienzo 🎶❤️",
+    mensaje: "¡Feliz inicio de diciembre, mi amor! Hice este calendario especialmente para ti; cada día hasta Nochebuena podrás abrir una puertita.\n\nNo podía empezar este mes de otra forma que no fuera con la canción que marcó el momento en que volvimos a estar juntos. Cada vez que suena me recuerda lo feliz que soy de tenerte a mi lado.",
+    textoBoton: "Escuchar nuestra canción ▶️",
+    urlBoton: "https://youtu.be/_zmjCoWvXYg"
   },
   {
     dia: 2,
-    titulo: "Vale por un postre casero 🍓",
-    mensaje: "Porque barriga llena, corazón contento... Hoy te ganaste tu postre favorito hecho desde cero por mí con todo el amor del mundo.",
-    vale: "1 Postre casero a elección (cheesecake, galletas o lo que más se te antoje) hecho por mí."
+    titulo: "Vale por un postre  🍓",
+    mensaje: "Porque barriga llena, corazón contento... Hoy te ganaste tu postre favorito amor, y lo escoges tu amor 😂❤️",
+    vale: "1 Postre casero a elección (cheesecake, galletas o lo que más se te antoje)."
   },
   {
     dia: 3,
     titulo: "Viaje en el tiempo 📸",
-    mensaje: "Esta fue una de nuestras primeras fotos juntos. Si supieras lo nerviosa y feliz que estaba ese día... No tenía idea de todo lo bonito que íbamos a construir.",
-    imagenSorpresa: "img/sorpresa-3.jpg"
+    mensaje: "Esta fue una de nuestras primeras fotos juntos. Si supieras lo nerviosa y feliz que estaba ese día... Te amo tanto 🥰💕",
+    imagenSorpresa: "1era-foto-amors.jpg"
   },
   {
     dia: 4,
     titulo: "5 cosas que amo de ti ❤️",
-    mensaje: "1. Tu forma de hacerme reír incluso en días pesados.\n2. Cómo me escuchas y me apoyas en mis metas.\n3. Tus abrazos que reinician todo lo malo.\n4. Tu inteligencia y dedicación.\n5. La paz que siento cuando estoy contigo."
+    mensaje: "1. Tu forma de cómo ves el mundo con esos ojitos tan lindos 🥹🤎.\n2. El empeño que le pones a tu vida, incluso cuando al parecer todo está en contra de ti, siempre admiraré esa fortaleza que tienes amor 💪🤩.\n3. Tus abrazos que reinician todo lo malo sin duda 🫂❤️‍🔥.\n4. Tu dulzura y tu corazón tan lleno de amor🥰💕.\n5. La paz que siento cuando estoy contigo, mi lugar seguro 🏚️😻."
   },
   {
     dia: 5,
     titulo: "Reto exprés del día 😜",
-    mensaje: "¡Alerta de misión! Mándame ahora mismo una selfie haciendo tu mejor cara chistosa para desbloquear un abrazo extra y muchos besos la próxima vez que nos veamos.",
+    mensaje: "¡Alerta de misión! Mándame ahora mismo una selfie haciendo tu mejor cara chistosa para desbloquear un chocolate caliente la próxima vez que nos veamos ☕💕.",
     textoBoton: "Enviar mi foto por WhatsApp 📲",
     urlBoton: "https://wa.me/"
   },
   {
     dia: 6,
-    titulo: "Noche de videojuegos 🎮",
-    mensaje: "Hoy tú tienes el control total. Jugamos lo que tú elijas, el tiempo que quieras, y yo me encargo de llevar los snacks y las bebidas.",
+    titulo: "Noche de videojuegos 🎮🎄",
+    mensaje: "Hoy tú tienes el control total. Jugamos lo que tú elijas, el tiempo que quieras, y yo me encargo de llevar los snacks y las bebidas (obviamente en tu casa).",
     vale: "Pase libre para una sesión gamer juntos + snacks incluidos."
   },
   {

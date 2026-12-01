@@ -3,7 +3,7 @@
 // =========================================================================
 const MODO_PRUEBA = true;
 const EXTENSION_TAPITAS = ".jpg";
-const INICIALES_SELLO = "A & J ♥";
+const INICIALES_SELLO = "A & J   ♥";
 
 // =========================================================================
 // 2. CONTENIDO DE LOS 24 DÍAS (CON TUS MENSAJES Y ENLACES CONSERVADOS)

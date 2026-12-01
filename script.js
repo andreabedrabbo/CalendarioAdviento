@@ -56,12 +56,12 @@ const sorpresas = [
     dia: 8,
     titulo: "Misión fotográfica 📸😂",
     mensaje: "Este regalo es técnicamente para los dos: la próxima vez que salgamos vamos a tener una sesión de fotos juntos y tú tienes prohibido poner cara de grinch 🤣💚.",
-    vale: "1 Mini sesión de fotos juntos (mínimo 5 fotos) con tu mejor sonrisa."
+    vale: "1 Mini sesión de fotos juntos (mínimo 20 fotos) con tu mejor sonrisa."
   },
   {
     dia: 9,
-    titulo: "Lo que más admiro de ti 🌟",
-    mensaje: "A veces en la rutina se nos olvida decirlo, pero quiero que sepas lo mucho que admiro tu esfuerzo, tu forma de salir adelante y el gran hombre y compañero que eres. Estoy muy orgullosa de ti."
+    titulo: "El menú misterioso 🎁🤫",
+    mensaje: "Hoy el destino (o sea yo) te deja elegir tu propia sorpresa a ciegas.\n\nMándame un mensaje ahora mismo con la letra A, B o C y descubre qué te ganaste hoy:\n\n🅰️ Opción A\n🅱️ Opción B\n🅾️ Opción C\n\n(Prohibido arrepentirse después de elegir 😂)."
   },
   {
     dia: 10,

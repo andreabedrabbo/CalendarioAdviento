@@ -52,12 +52,11 @@ const sorpresas = [
     mensaje: "Intenté retratarnos a mi manera porque eres mi persona favorita en este mundo. Espero que te guste tanto como a mí me gustó hacerlo para ti.",
     imagenSorpresa: "img/sorpresa-7.jpg"
   },
-  {
+   {
     dia: 8,
-    titulo: "Una canción con dedicatoria 💌",
-    mensaje: "Cada vez que escucho esta canción pienso inmediatamente en ti, especialmente en la parte que dice:\n\n\"...\" (escribe aquí tu frase favorita de la canción).",
-    textoBoton: "Escuchar la canción 🎵",
-    urlBoton: "https://www.youtube.com/"
+    titulo: "Misión fotográfica 📸😂",
+    mensaje: "Este regalo es técnicamente para los dos: la próxima vez que salgamos nos vamos a tomar unas fotos bien bonitas juntos y tú tienes prohibido poner cara de sufrimiento.",
+    vale: "1 Mini sesión de fotos juntos (mínimo 5 fotos) con tu mejor sonrisa."
   },
   {
     dia: 9,

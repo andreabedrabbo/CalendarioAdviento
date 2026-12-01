@@ -567,17 +567,23 @@ body::before {
 }
 
 .modal-img-wrapper {
-  margin-bottom: 1.1rem;
-  border-radius: 12px;
-  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.1rem;
+  padding: 6px;
+  background: #fffdf8;
+  border-radius: 14px;
   border: 2px solid #c59b48;
-  box-shadow: 0 6px 16px rgba(56, 35, 21, 0.16);
+  box-shadow: 0 6px 16px rgba(56, 35, 21, 0.18);
 }
 
 .modal-img-wrapper img {
-  width: 100%;
-  max-height: 290px;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
   display: block;
 }
 

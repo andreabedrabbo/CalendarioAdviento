@@ -1,8 +1,8 @@
 :root {
-  --bg-emerald: #21784f;
-  --bg-pine: #145336;
-  --bg-deep: #0b3522;
-  --wine: #f3081f;
+  --bg-emerald: #135c39;
+  --bg-pine: #0c4327;
+  --bg-deep: #072a18;
+  --wine: #8c1d28;
   --wine-light: #b82937;
   --gold: #e0b841;
   --gold-light: #fae392;
@@ -154,6 +154,7 @@ body::before {
   gap: 1rem;
 }
 
+/* Cuadrados grandes (2x2) para días destacados */
 .size-large,
 .size-grand {
   grid-column: span 2;
@@ -178,7 +179,6 @@ body::before {
   position: relative;
   aspect-ratio: 1 / 1;
   width: 100%;
-  height: 100%;
   perspective: 1200px;
   cursor: pointer;
   user-select: none;

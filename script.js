@@ -18,7 +18,7 @@ const sorpresas = [
   },
   {
     dia: 2,
-    titulo: "Vale por un postre  🍓",
+    titulo: "Vale por un postre 🍓",
     mensaje: "Porque barriga llena, corazón contento... Hoy te ganaste tu postre favorito amor, y lo escoges tu amor 😂❤️",
     vale: "1 Postre casero a elección (cheesecake, galletas o lo que más se te antoje)."
   },

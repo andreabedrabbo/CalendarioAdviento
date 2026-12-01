@@ -55,7 +55,7 @@ const sorpresas = [
    {
     dia: 8,
     titulo: "Misión fotográfica 📸😂",
-    mensaje: "Este regalo es técnicamente para los dos: la próxima vez que salgamos nos vamos a tomar unas fotos bien bonitas juntos y tú tienes prohibido poner cara de sufrimiento.",
+    mensaje: "Este regalo es técnicamente para los dos: la próxima vez que salgamos vamos a tener una sesión de fotos juntos y tú tienes prohibido poner cara de grinch 🤣💚.",
     vale: "1 Mini sesión de fotos juntos (mínimo 5 fotos) con tu mejor sonrisa."
   },
   {

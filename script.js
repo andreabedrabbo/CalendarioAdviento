@@ -61,7 +61,7 @@ const sorpresas = [
   {
     dia: 9,
     titulo: "El menú misterioso 🎁🤫",
-    mensaje: "Hoy el destino (o sea yo) te deja elegir tu propia sorpresa a ciegas.\n\nMándame un mensaje ahora mismo con la letra A, B o C y descubre qué te ganaste hoy:\n\n🅰️ Opción A\n🅱️ Opción B\n🅾️ Opción C\n\n(Prohibido arrepentirse después de elegir 😂)."
+    mensaje: "Hoy el destino (o sea yo) te deja elegir tu propia sorpresa a ciegas.\n\nMándame un mensaje ahora mismo con la letra A, B o C y descubre qué te ganaste hoy:\n\n🅰️ Ir a comer hamburguesas 🍔\n🅱️ Ir por una pizza🍕\n🅾️ Ir por un helado 🍨🩷\n\n."
   },
   {
     dia: 10,
@@ -72,7 +72,7 @@ const sorpresas = [
   {
     dia: 11,
     titulo: "Recuerdo de un paseo especial 🌅",
-    mensaje: "Este día es de mis recuerdos favoritos contigo. Me encanta salir a conocer lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
+    mensaje: "Este día es de mis recuerdos favoritos contigo. Me encanta y me gustaría salir a seguir conociendo lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
     imagenSorpresa: "img/sorpresa-11.jpg"
   },
   {

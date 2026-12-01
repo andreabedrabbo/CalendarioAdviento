@@ -3,87 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>24 Días Contigo | Calendario de Adviento 🎄</title>
-  <!-- Tipografías elegantes y cálidas desde Google Fonts -->
+  <title>24 Días Contigo | Calendario de Adviento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Lienzo para la nieve cayendo suavemente -->
   <canvas id="snow-canvas"></canvas>
 
   <header class="hero">
-    <div class="hero-badge">Edición Especial de Navidad ✨</div>
-    <h1>24 Días Esperando la Navidad Contigo</h1>
+    <div class="hero-badge">🎄 Edicion Especial • Diciembre</div>
+    <h1>24 Días Contigo</h1>
     <p class="subtitle">
-      Cada día de diciembre esconde un pedacito de nosotros, un recuerdo o un regalo hecho especialmente para ti.
+      Cada día hasta Navidad guarda un pedacito de nosotros, un recuerdo o una sorpresa pensada especialmente para ti.
     </p>
 
     <div class="controls-bar">
       <div class="progress-pill">
-        <span>🎁 Descubiertos:</span>
-        <strong id="progress-count">0 / 24</strong>
+        Descubiertos: <strong id="progress-count">0 / 24</strong>
       </div>
-      <button id="sound-toggle" class="icon-btn" title="Activar o desactivar sonido mágico">
+      <button id="vouchers-btn" class="icon-btn">
+        🎟️ Mis vales ganados (<span id="vouchers-count">0</span>)
+      </button>
+      <button id="sound-toggle" class="icon-btn" aria-label="Alternar sonido">
         🔊 Sonido: ON
       </button>
     </div>
 
-    <!-- Aviso visible solo cuando MODO_PRUEBA está en true -->
     <div id="test-mode-banner" class="test-banner hidden">
-      🛠️ <strong>Modo Prueba Activo:</strong> Puedes abrir cualquier día para revisar tus textos y fotos. Recuerda cambiar <code>MODO_PRUEBA = false</code> en <code>script.js</code> antes de enviárselo.
+      🛠️ <strong>Modo Vista Previa activo:</strong> Puedes abrir cualquier día para revisar tus cartas y vales. Cambia <code>MODO_PRUEBA = false</code> en <code>script.js</code> antes de enviárselo.
     </div>
   </header>
 
-  <!-- Cuadrícula principal donde JavaScript dibujará las 24 puertas -->
   <main class="calendar-container">
     <div id="calendar-grid" class="calendar-grid"></div>
   </main>
 
-  <!-- Ventana Modal donde aparece la sorpresa al abrir una puerta -->
+  <!-- Modal Carta Pergamino con Sello de Lacre -->
   <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button id="modal-close" class="modal-close" aria-label="Cerrar sorpresa">×</button>
-      
+    <div class="modal-card letter-card">
+      <button id="modal-close" class="modal-close" aria-label="Cerrar">×</button>
+
+      <div class="wax-seal" id="wax-seal" title="Con amor">A & ♥</div>
+
       <div class="modal-header">
-        <span id="modal-day-badge" class="day-badge">Día 1 de Diciembre</span>
+        <span id="modal-day-badge" class="day-badge">Día 1</span>
         <h2 id="modal-title">Título de la sorpresa</h2>
       </div>
 
-      <div class="modal-body">
-        <!-- Foto o dibujo interior opcional -->
-        <div id="modal-img-wrapper" class="modal-img-wrapper hidden">
-          <img id="modal-img" src="" alt="Recuerdo especial" />
-        </div>
+      <div id="modal-img-wrapper" class="modal-img-wrapper hidden">
+        <img id="modal-img" src="" alt="Recuerdo especial" />
+      </div>
 
-        <!-- Mensaje romántico -->
-        <div id="modal-message" class="modal-message"></div>
+      <p id="modal-message" class="modal-message"></p>
 
-        <!-- Diseño especial tipo cupón/vale cuando el día incluye un regalo canjeable -->
-        <div id="modal-voucher" class="voucher-box hidden">
-          <div class="voucher-tag">🎟️ VALE OFICIAL CANJEABLE</div>
-          <p id="voucher-text"></p>
-          <span class="voucher-hint">📸 Tómale captura de pantalla para reclamarlo cuando quieras</span>
-        </div>
+      <div id="modal-voucher" class="voucher-box hidden">
+        <div class="voucher-tag">🎟️ VALE CANJEABLE</div>
+        <p id="voucher-text"></p>
+        <span class="voucher-hint">Guardado automáticamente en tu baúl de vales</span>
+      </div>
 
-        <!-- Botón opcional para playlists, videos o retos -->
-        <div id="modal-action-wrapper" class="modal-action hidden">
-          <a id="modal-btn" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">
-            Abrir sorpresa
-          </a>
-        </div>
+      <div id="modal-action-wrapper" class="modal-action hidden">
+        <a id="modal-btn" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">
+          Abrir sorpresa
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- Mensaje flotante cuando intenta abrir un día antes de fecha -->
+  <!-- Modal Baúl de Vales Ganados -->
+  <div id="vouchers-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card letter-card vouchers-modal-card">
+      <button id="vouchers-close" class="modal-close" aria-label="Cerrar baúl">×</button>
+
+      <div class="modal-header">
+        <span class="day-badge">Colección de Premios</span>
+        <h2>🎟️ Mis vales ganados</h2>
+      </div>
+
+      <div id="vouchers-list" class="vouchers-list"></div>
+
+      <p class="vouchers-footer-note">
+        Toma captura de pantalla a cualquier cupón para reclamarlo cuando tú quieras ✨
+      </p>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <footer class="footer">
-    <p>Hecho con mucho amor para ti ❤️ | Navidad</p>
-    <button id="reset-btn" class="reset-btn hidden">Reiniciar puertas abiertas (Solo pruebas)</button>
+    <p>Hecho con todo mi amor para ti ❤️</p>
+    <button id="reset-btn" class="reset-btn hidden">Reiniciar puertas (solo pruebas)</button>
   </footer>
 
   <script src="script.js"></script>

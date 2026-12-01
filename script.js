@@ -1,12 +1,15 @@
 // =========================================================================
 // 1. CONFIGURACIÓN PRINCIPAL
 // =========================================================================
-// Cambia esto a "false" cuando termines de editar tus fotos y textos para
-// que él solo pueda abrir los días reales del 1 al 24 de diciembre.
+// Si quieres probar las cartas y vales hoy mismo antes de diciembre, cambia
+// temporalmente a "true" y luego regrésalo a "false" para el bloqueo real.
 const MODO_PRUEBA = false;
 
 // Si tus tapitas son .png en vez de .jpg, cambia esto a ".png"
 const EXTENSION_TAPITAS = ".jpg";
+
+// Iniciales que aparecen grabadas en el sello de lacre rojo de cada carta
+const INICIALES_SELLO = "A & ♥";
 
 // =========================================================================
 // 2. CONTENIDO DE LOS 24 DÍAS (EDITA AQUÍ TUS MENSAJES, FOTOS Y ENLACES)
@@ -155,42 +158,35 @@ const sorpresas = [
 ];
 
 // =========================================================================
-// 3. DISEÑO DE TAMAÑOS Y POSICIONES DE LAS 24 PUERTAS (ESTILO BENTO)
+// 3. DISEÑO DE CUADRADOS NORMALES (1x1) Y GRANDES (2x2)
 // =========================================================================
-// Tamaños disponibles:
-// - ""          -> Cuadro normal (1x1)
-// - "size-wide" -> Horizontal ancho (2x1)
-// - "size-tall" -> Vertical alto (1x2)
-// - "size-grand"-> Cuadro grande protagonista para el Día 24 (2x2)
-
 const DISENO_PUERTAS = [
   { dia: 14, tamano: "" },
-  { dia: 3,  tamano: "size-wide" },
-  { dia: 21, tamano: "" },
-  { dia: 8,  tamano: "size-tall" },
+  { dia: 1,  tamano: "size-large" },
+  { dia: 8,  tamano: "" },
   { dia: 19, tamano: "" },
-  { dia: 1,  tamano: "size-wide" },
-  { dia: 12, tamano: "" },
+  { dia: 3,  tamano: "" },
+  { dia: 9,  tamano: "" },
   { dia: 5,  tamano: "" },
-  { dia: 16, tamano: "size-tall" },
-  { dia: 9,  tamano: "size-tall" },
-  { dia: 24, tamano: "size-grand" },
-  { dia: 22, tamano: "size-wide" },
+  { dia: 16, tamano: "" },
+  { dia: 21, tamano: "" },
+  { dia: 12, tamano: "size-large" },
   { dia: 2,  tamano: "" },
   { dia: 17, tamano: "" },
-  { dia: 11, tamano: "size-tall" },
-  { dia: 6,  tamano: "size-wide" },
-  { dia: 23, tamano: "" },
-  { dia: 15, tamano: "size-wide" },
+  { dia: 24, tamano: "size-grand" },
+  { dia: 6,  tamano: "" },
+  { dia: 22, tamano: "" },
+  { dia: 15, tamano: "" },
   { dia: 4,  tamano: "" },
   { dia: 20, tamano: "" },
+  { dia: 18, tamano: "size-large" },
   { dia: 7,  tamano: "" },
   { dia: 13, tamano: "" },
-  { dia: 18, tamano: "" },
+  { dia: 23, tamano: "" },
+  { dia: 11, tamano: "" },
   { dia: 10, tamano: "" }
 ];
 
-// SVG del moño / lacito central de regalo
 const BOW_SVG = `
   <svg class="ribbon-bow" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M32 22C24 10 8 6 6 16C4 26 20 26 32 22Z" fill="rgba(255, 250, 238, 0.92)" stroke="#d4af37" stroke-width="1.6"/>
@@ -208,12 +204,22 @@ let sonidoActivo = true;
 // Referencias al DOM
 const gridEl = document.getElementById("calendar-grid");
 const progressEl = document.getElementById("progress-count");
+const vouchersBtn = document.getElementById("vouchers-btn");
+const vouchersCountEl = document.getElementById("vouchers-count");
 const modalOverlay = document.getElementById("modal-overlay");
 const modalClose = document.getElementById("modal-close");
+const vouchersModalOverlay = document.getElementById("vouchers-modal-overlay");
+const vouchersClose = document.getElementById("vouchers-close");
+const vouchersListEl = document.getElementById("vouchers-list");
+const waxSealEl = document.getElementById("wax-seal");
 const toastEl = document.getElementById("toast");
 const soundToggleBtn = document.getElementById("sound-toggle");
 const testBanner = document.getElementById("test-mode-banner");
 const resetBtn = document.getElementById("reset-btn");
+
+if (waxSealEl) {
+  waxSealEl.textContent = INICIALES_SELLO;
+}
 
 if (MODO_PRUEBA) {
   testBanner.classList.remove("hidden");
@@ -231,8 +237,17 @@ function estaDesbloqueado(dia) {
   return false;
 }
 
+function obtenerValesDesbloqueados() {
+  return sorpresas
+    .filter((item) => item.vale && puertasAbiertas.includes(item.dia))
+    .sort((a, b) => a.dia - b.dia);
+}
+
 function actualizarProgreso() {
   progressEl.textContent = `${puertasAbiertas.length} / 24`;
+  if (vouchersCountEl) {
+    vouchersCountEl.textContent = obtenerValesDesbloqueados().length;
+  }
 }
 
 let toastTimeout;
@@ -318,6 +333,36 @@ function abrirModal(info) {
   modalOverlay.classList.remove("hidden");
 }
 
+function abrirBaulVales() {
+  const vales = obtenerValesDesbloqueados();
+  vouchersListEl.innerHTML = "";
+
+  if (vales.length === 0) {
+    vouchersListEl.innerHTML = `
+      <p class="empty-vouchers">
+        Aún no has descubierto ningún vale.<br>
+        ¡Sigue abriendo las puertitas de diciembre para coleccionar tus premios! 🎄
+      </p>
+    `;
+  } else {
+    vales.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "voucher-item-card";
+      card.innerHTML = `
+        <div class="voucher-item-header">
+          <span class="voucher-item-day">Día ${item.dia}</span>
+          <span class="voucher-item-status">✨ Disponible para canjear</span>
+        </div>
+        <div class="voucher-item-title">${item.titulo}</div>
+        <p class="voucher-item-desc">${item.vale}</p>
+      `;
+      vouchersListEl.appendChild(card);
+    });
+  }
+
+  vouchersModalOverlay.classList.remove("hidden");
+}
+
 function renderizarCalendario() {
   gridEl.innerHTML = "";
 
@@ -333,7 +378,7 @@ function renderizarCalendario() {
     interior.className = "door-interior";
     interior.innerHTML = `
       <span class="open-icon">✨</span>
-      <span class="open-label">Día ${numeroDia}<br>Ver sorpresa</span>
+      <span class="open-label">Día ${numeroDia}<br>Ver carta</span>
     `;
 
     const cover = document.createElement("div");
@@ -346,7 +391,6 @@ function renderizarCalendario() {
       this.style.display = "none";
     };
 
-    // Cinta y lacito de regalo encima de la foto
     const ribbon = document.createElement("div");
     ribbon.className = "door-ribbon";
     ribbon.innerHTML = BOW_SVG;
@@ -382,7 +426,7 @@ function renderizarCalendario() {
         doorWrapper.classList.remove("shake");
         void doorWrapper.offsetWidth;
         doorWrapper.classList.add("shake");
-        mostrarToast(`🤫 ¡Aún no! Esta sorpresa se desbloquea el ${numeroDia} de diciembre 🎄`);
+        mostrarToast(`🤫 ¡Aún no! Esta carta se abre el ${numeroDia} de diciembre 🎄`);
         return;
       }
 
@@ -404,12 +448,23 @@ function renderizarCalendario() {
   actualizarProgreso();
 }
 
+// Eventos de cierre de modales
 modalClose.addEventListener("click", () => modalOverlay.classList.add("hidden"));
 modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay) modalOverlay.classList.add("hidden");
 });
+
+vouchersBtn.addEventListener("click", abrirBaulVales);
+vouchersClose.addEventListener("click", () => vouchersModalOverlay.classList.add("hidden"));
+vouchersModalOverlay.addEventListener("click", (e) => {
+  if (e.target === vouchersModalOverlay) vouchersModalOverlay.classList.add("hidden");
+});
+
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") modalOverlay.classList.add("hidden");
+  if (e.key === "Escape") {
+    modalOverlay.classList.add("hidden");
+    vouchersModalOverlay.classList.add("hidden");
+  }
 });
 
 soundToggleBtn.addEventListener("click", () => {
@@ -421,7 +476,7 @@ resetBtn.addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
   puertasAbiertas = [];
   renderizarCalendario();
-  mostrarToast("✨ Todas las puertas se han vuelto a cerrar");
+  mostrarToast("✨ Todas las puertas y vales se han reiniciado");
 });
 
 // =========================================================================

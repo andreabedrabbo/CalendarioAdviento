@@ -6,8 +6,10 @@
   --gold: #d4af37;
   --gold-light: #f3dc8b;
   --cream: #fcf7eb;
-  --text-dark: #2c1e1e;
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --parchment-light: #fbf3e1;
+  --parchment-dark: #efe0c1;
+  --ink-brown: #382315;
+  --shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -25,7 +27,6 @@ body {
   position: relative;
 }
 
-/* Nieve de fondo */
 #snow-canvas {
   position: fixed;
   top: 0;
@@ -36,7 +37,6 @@ body {
   z-index: 1;
 }
 
-/* Encabezado */
 .hero {
   position: relative;
   z-index: 2;
@@ -79,7 +79,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
@@ -87,7 +87,7 @@ body {
 .icon-btn {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.45);
   color: var(--cream);
   padding: 0.5rem 1rem;
   border-radius: 12px;
@@ -101,8 +101,9 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(212, 175, 55, 0.2);
+  background: rgba(212, 175, 55, 0.22);
   border-color: var(--gold);
+  transform: translateY(-1px);
 }
 
 .test-banner {
@@ -116,12 +117,12 @@ body {
 }
 
 /* =========================================================================
-   CUADRÍCULA BENTO (PUERTAS DE DISTINTOS TAMAÑOS SIN HUECOS)
+   CUADRÍCULA DE CUADRADOS NORMALES (1x1) Y GRANDES (2x2)
    ========================================================================= */
 .calendar-container {
   position: relative;
   z-index: 2;
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 1rem auto 3rem;
   padding: 0 1.2rem;
 }
@@ -129,20 +130,12 @@ body {
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: clamp(135px, 13.5vw, 170px);
+  grid-auto-rows: 1fr;
   grid-auto-flow: dense;
   gap: 1rem;
 }
 
-/* Clases de tamaño para cada puerta */
-.size-wide {
-  grid-column: span 2;
-}
-
-.size-tall {
-  grid-row: span 2;
-}
-
+.size-large,
 .size-grand {
   grid-column: span 2;
   grid-row: span 2;
@@ -151,21 +144,19 @@ body {
 @media (max-width: 960px) {
   .calendar-grid {
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: clamp(130px, 20vw, 165px);
   }
 }
 
 @media (max-width: 600px) {
   .calendar-grid {
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: clamp(105px, 28vw, 130px);
     gap: 0.7rem;
   }
 }
 
-/* Tarjeta y efecto de puerta 3D */
 .door-wrapper {
   position: relative;
+  aspect-ratio: 1 / 1;
   width: 100%;
   height: 100%;
   perspective: 1200px;
@@ -173,7 +164,6 @@ body {
   user-select: none;
 }
 
-/* Interior de la puerta (se ve cuando la tapita gira) */
 .door-interior {
   position: absolute;
   inset: 0;
@@ -201,7 +191,6 @@ body {
   line-height: 1.2;
 }
 
-/* Tapita exterior (tu foto o dibujo) */
 .door-cover {
   position: absolute;
   inset: 0;
@@ -223,10 +212,9 @@ body {
     linear-gradient(135deg, var(--wine) 0%, #4b1016 100%);
 }
 
-/* Borde dorado más intenso para el Día 24 */
 .size-grand .door-cover {
   border: 3px solid var(--gold-light);
-  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.42);
 }
 
 .door-wrapper:nth-child(even) .door-cover {
@@ -260,14 +248,13 @@ body {
   transform: scale(1.05);
 }
 
-/* Estado abierto: la puerta gira hacia la izquierda */
 .door-wrapper.is-open .door-cover {
   transform: rotateY(-112deg);
   pointer-events: none;
 }
 
 /* =========================================================================
-   LACITO Y CINTAS DE REGALO ENCIMA DE LAS FOTOS
+   LACITO Y CINTAS DE REGALO
    ========================================================================= */
 .door-ribbon {
   position: absolute;
@@ -276,7 +263,6 @@ body {
   z-index: 2;
 }
 
-/* Cinta vertical translúcida */
 .door-ribbon::before {
   content: "";
   position: absolute;
@@ -295,7 +281,6 @@ body {
   border-right: 1px solid rgba(212, 175, 55, 0.65);
 }
 
-/* Cinta horizontal translúcida */
 .door-ribbon::after {
   content: "";
   position: absolute;
@@ -314,16 +299,16 @@ body {
   border-bottom: 1px solid rgba(212, 175, 55, 0.65);
 }
 
-/* Cintas más anchas para el cuadro grande del Día 24 */
+.size-large .door-ribbon::before,
 .size-grand .door-ribbon::before {
   width: 22px;
 }
 
+.size-large .door-ribbon::after,
 .size-grand .door-ribbon::after {
   height: 22px;
 }
 
-/* Moño / Lacito en el centro donde se cruzan las cintas */
 .ribbon-bow {
   position: absolute;
   top: 50%;
@@ -336,13 +321,13 @@ body {
   z-index: 3;
 }
 
+.size-large .ribbon-bow,
 .size-grand .ribbon-bow {
   width: 72px;
   height: 52px;
   opacity: 0.98;
 }
 
-/* Etiqueta especial "EL GRAN DÍA" en el Día 24 */
 .grand-day-tag {
   position: absolute;
   top: 10px;
@@ -359,7 +344,6 @@ body {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
 }
 
-/* Número del día en la esquina superior izquierda */
 .day-number {
   position: absolute;
   top: 8px;
@@ -380,13 +364,13 @@ body {
   z-index: 4;
 }
 
+.size-large .day-number,
 .size-grand .day-number {
   width: 42px;
   height: 42px;
   font-size: 1.25rem;
 }
 
-/* Candadito discreto para días futuros */
 .lock-badge {
   position: absolute;
   bottom: 8px;
@@ -400,7 +384,6 @@ body {
   z-index: 4;
 }
 
-/* Animación de sacudida si está bloqueado */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-6px) rotate(-1.5deg); }
@@ -413,11 +396,13 @@ body {
   animation: shake 0.45s ease;
 }
 
-/* Ventana Modal */
+/* =========================================================================
+   VENTANA MODAL ESTILO CARTA PERGAMINO Y SELLO DE LACRE
+   ========================================================================= */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 17, 13, 0.82);
+  background: rgba(7, 17, 13, 0.84);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -433,17 +418,23 @@ body {
   pointer-events: none;
 }
 
-.modal-card {
-  background: var(--cream);
-  color: var(--text-dark);
+.modal-card.letter-card {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-dark) 100%);
+  color: var(--ink-brown);
   width: 100%;
-  max-width: 500px;
+  max-width: 510px;
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: 20px;
-  border: 3px solid var(--gold);
-  box-shadow: var(--shadow);
-  padding: 1.8rem 1.5rem;
+  border-radius: 18px;
+  border: 2.5px solid #c59b48;
+  outline: 1px solid rgba(125, 29, 38, 0.25);
+  outline-offset: -8px;
+  box-shadow:
+    inset 0 0 42px rgba(158, 118, 64, 0.28),
+    var(--shadow);
+  padding: 1.75rem 1.65rem 1.9rem;
   position: relative;
   animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -459,11 +450,46 @@ body {
   }
 }
 
+/* Sello de lacre rojo con iniciales */
+.wax-seal {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 0.85rem;
+  border-radius: 52% 48% 46% 54% / 54% 46% 52% 48%;
+  background: radial-gradient(circle at 32% 28%, #b82935 0%, #86151f 58%, #540910 100%);
+  border: 3px solid #6b0f17;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 225, 225, 0.32),
+    inset 0 -3px 7px rgba(35, 3, 6, 0.65),
+    0 6px 14px rgba(56, 35, 21, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  color: rgba(248, 224, 186, 0.92);
+  text-shadow: 0 1px 1px rgba(45, 4, 8, 0.85);
+  position: relative;
+  user-select: none;
+}
+
+.wax-seal::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248, 224, 186, 0.32);
+  pointer-events: none;
+}
+
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 14px;
-  background: rgba(125, 29, 38, 0.1);
+  top: 14px;
+  right: 16px;
+  background: rgba(125, 29, 38, 0.12);
   border: none;
   color: var(--wine);
   width: 34px;
@@ -473,6 +499,7 @@ body {
   line-height: 1;
   cursor: pointer;
   transition: background 0.2s;
+  z-index: 5;
 }
 
 .modal-close:hover {
@@ -482,18 +509,20 @@ body {
 
 .modal-header {
   text-align: center;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(125, 29, 38, 0.25);
 }
 
 .day-badge {
   display: inline-block;
   background: var(--wine);
   color: var(--cream);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 0.3rem 0.85rem;
+  letter-spacing: 0.9px;
+  padding: 0.28rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 0.5rem;
 }
@@ -501,16 +530,16 @@ body {
 .modal-header h2 {
   font-family: 'Playfair Display', serif;
   color: var(--wine);
-  font-size: 1.65rem;
+  font-size: 1.58rem;
   line-height: 1.25;
 }
 
 .modal-img-wrapper {
   margin-bottom: 1.1rem;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2px solid var(--gold);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border: 2px solid #c59b48;
+  box-shadow: 0 6px 16px rgba(56, 35, 21, 0.16);
 }
 
 .modal-img-wrapper img {
@@ -520,18 +549,22 @@ body {
   display: block;
 }
 
+/* Tipografía manuscrita en el cuerpo de la carta */
 .modal-message {
-  font-size: 1.03rem;
-  line-height: 1.65;
-  color: #3a2a2a;
+  font-family: 'Caveat', cursive;
+  font-size: 1.52rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink-brown);
   white-space: pre-line;
   text-align: center;
+  padding: 0 0.35rem;
 }
 
-/* Estilo especial para Vales / Cupones */
+/* Estilo especial para Vales / Cupones dentro de la carta */
 .voucher-box {
   margin-top: 1.25rem;
-  background: #fffdf7;
+  background: rgba(255, 253, 247, 0.82);
   border: 2px dashed var(--wine);
   border-radius: 14px;
   padding: 1rem;
@@ -549,7 +582,7 @@ body {
 
 .voucher-box p {
   font-family: 'Playfair Display', serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--bg-dark);
   margin-bottom: 0.45rem;
@@ -558,7 +591,7 @@ body {
 .voucher-hint {
   display: block;
   font-size: 0.78rem;
-  color: #776666;
+  color: #6e5849;
 }
 
 .modal-action {
@@ -582,6 +615,78 @@ body {
 .action-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(125, 29, 38, 0.45);
+}
+
+/* =========================================================================
+   BAÚL DE VALES GANADOS
+   ========================================================================= */
+.vouchers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.voucher-item-card {
+  background: rgba(255, 253, 248, 0.88);
+  border: 2px dashed var(--wine);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(56, 35, 21, 0.08);
+}
+
+.voucher-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.voucher-item-day {
+  background: var(--wine);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+}
+
+.voucher-item-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bg-forest);
+}
+
+.voucher-item-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--wine);
+  margin-bottom: 0.25rem;
+}
+
+.voucher-item-desc {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--ink-brown);
+}
+
+.empty-vouchers {
+  text-align: center;
+  padding: 1.6rem 0.8rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  color: #5c4332;
+  line-height: 1.4;
+}
+
+.vouchers-footer-note {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6e5849;
 }
 
 /* Toast de aviso */

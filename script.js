@@ -3,7 +3,7 @@
 // =========================================================================
 // Cambia esto a "false" cuando termines de editar tus fotos y textos para
 // que él solo pueda abrir los días reales del 1 al 24 de diciembre.
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 
 // Si tus tapitas son .png en vez de .jpg, cambia esto a ".png"
 const EXTENSION_TAPITAS = ".jpg";

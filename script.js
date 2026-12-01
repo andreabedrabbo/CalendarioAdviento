@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN PRINCIPAL
 // =========================================================================
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 const EXTENSION_TAPITAS = ".jpg";
 const INICIALES_SELLO = "A&J♥";
 
@@ -71,25 +71,26 @@ const sorpresas = [
   },
   {
     dia: 11,
-    titulo: "Recuerdo de un paseo especial 🌅",
-    mensaje: "Este día es de mis recuerdos favoritos contigo. Me encanta y me gustaría salir a seguir conociendo lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
+    titulo: "Recuerdo de nuestro primer viaje 🏖️🌞🌊🌅🩵",
+    mensaje: "Este día es de mis recuerdos favoritos contigo. Me encanta y me gustaría seguir conociendo lugares nuevos a tu lado, porque contigo cualquier destino se vuelve inolvidable.",
     imagenSorpresa: "img/sorpresa-11.jpg"
   },
   {
     dia: 12,
     titulo: "Maratón de películas 🍿",
-    mensaje: "Tú eliges la cartelera (ya sean navideñas, de terror o de acción), nos acomodamos bien abrigados y yo llevo el canguil y los dulces.",
+    mensaje: "Tú eliges la cartelera (ya sean navideñas, de terror o de acción), nos acomodamos bien abrigados.",
     vale: "1 Tarde/Noche de maratón de películas elegidas 100% por ti."
   },
   {
     dia: 13,
-    titulo: "El momento exacto ✨",
-    mensaje: "¿Sabes cuándo me di cuenta de que me gustabas de verdad? Fue cuando... (cuenta aquí ese momento o anécdota exacta en la que hiciste clic con él)."
+    titulo: "Hoy digo que SÍ a todo 😇✨",
+    mensaje: "Hoy te ganaste un pase especial: durante nuestra próxima salida digo que SÍ a lo que propongas (comer algo, caminar por algún lado, jugar algo o quedarnos viendo algo).\n\n*Aplican términos y condiciones: nada ilegal ni que ponga en peligro mi vida 😂❤️.",
+    vale: "1 Pase de 'Hoy digo que sí' en nuestra próxima salida."
   },
   {
     dia: 14,
     titulo: "Galería de fotos prohibidas 🤫",
-    mensaje: "Las fotos que jamás subiríamos a Instagram, pero que son las que más me hacen reír y las que más guardo con cariño.",
+    mensaje: "Las fotos que jamás subiríamos a Instagram ni a ninguna red social, pero que son las que más me hacen reír y las que más guardo con cariño.",
     imagenSorpresa: "img/sorpresa-14.jpg"
   },
   {

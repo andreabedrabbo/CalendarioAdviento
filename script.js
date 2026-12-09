@@ -78,13 +78,13 @@ const sorpresas = [
   {
     dia: 12,
     titulo: "Maratón de películas 🍿",
-    mensaje: "Tú eliges la cartelera (ya sean navideñas, de terror o de acción), nos acomodamos bien abrigados.",
+    mensaje: "Tú eliges la cartelera (ya sean navideñas, de terror o de acción), nos acomodamos abrigaditos.",
     vale: "1 Tarde/Noche de maratón de películas elegidas 100% por ti."
   },
   {
     dia: 13,
     titulo: "Hoy digo que SÍ a todo 😇✨",
-    mensaje: "Hoy te ganaste un pase especial: durante nuestra próxima salida digo que SÍ a lo que propongas (comer algo, caminar por algún lado, jugar algo o quedarnos viendo algo).\n\n*Aplican términos y condiciones: nada ilegal ni que ponga en peligro mi vida 😂❤️.",
+    mensaje: "Hoy te ganaste un pase especial: durante nuestra próxima salida digo que SÍ a lo que propongas (comer algo, caminar por algún lado, jugar algo o quedarnos viendo algo) 🥹🩷.",
     vale: "1 Pase de 'Hoy digo que sí' en nuestra próxima salida."
   },
   {
@@ -102,7 +102,7 @@ const sorpresas = [
   {
     dia: 16,
     titulo: "Trivia de pareja 🧠❤️",
-    mensaje: "Responde estas 3 preguntas por chat (sin hacer trampa):\n\n1. ¿Dónde fue nuestra primera cita?\n2. ¿Cuál es mi comida o postre favorito?\n3. ¿Qué canción dirías que es la nuestra?\n\nSi aciertas las 3, te ganas tu dulce favorito."
+    mensaje: "Responde estas 3 preguntas por chat (sin hacer trampa):\n\n1. ¿Dónde fue nuestra primera cita?\n2. ¿Cuál es mi comida o postre favorito?\n3. ¿Qué canción me dedicarías y por qué?\n\nSi aciertas las 3, te ganas tu dulce favorito."
   },
   {
     dia: 17,
@@ -126,13 +126,13 @@ const sorpresas = [
   {
     dia: 20,
     titulo: "Nuestros planes para el próximo año 🗺️",
-    mensaje: "3 cosas que quiero hacer contigo el año que viene:\n\n1. Hacer un viaje juntos a un lugar nuevo.\n2. Seguir cumpliendo nuestras metas y celebrarnos cada logro.\n3. Tener muchas más tardes de risas y comida rica."
+    mensaje: "4 cosas que quiero hacer contigo el año que viene:\n\n1. Primero que nada, seguir compartiendo cada momento de nuestra vida y siempre tenernos el uno al otro, siempre, a pesar de los obstaculos que nos ponga la vida siempre seguir escogiendonos el uno al otro❤️‍🔥😻.\n2. Con el tiempo seguir amandonos cada día más en los días buenos y malos💕🥹.\n3. Este próximo año, quiero que nos conozcamos mejor aún y seguir creciendo juntos como personas🩷🥹.\n4. Celebrar juntos todas nuestras victorias, ya sean grandes o pequeñas, no importa porque lo único que importa es cada hito, porque es bonito ver crecer a la persona que conozco desde niña y que me tiene tan enamorada😻💕."
   },
   {
     dia: 21,
     titulo: "Hoy yo invito 💳✨",
     mensaje: "Guarda tu billetera hoy. Este vale cubre una salida sencilla o ese detallito que llevas días viendo con ganas.",
-    vale: "1 Salida o detallito invitado completamente por mí."
+    vale: "1 Salida invitado completamente por mí."
   },
   {
     dia: 22,
@@ -142,12 +142,12 @@ const sorpresas = [
   {
     dia: 23,
     titulo: "Carta de agradecimiento ✉️",
-    mensaje: "Falta solo un día para Navidad y quería darte las gracias por haber estado conmigo en los días buenos, en los días ocupados y en los difíciles. Gracias por tu paciencia, tu cariño y por hacer este año mucho más bonito."
+    mensaje: "Falta solo un día para Navidad y quería darte las gracias por haber estado conmigo en los días buenos, en los días ocupados y en los difíciles. Gracias por tu paciencia, tu cariño y por hacer este año mucho más bonito. Quiero de verdad que sepas lo mucho que te amo y lo feliz que me hace tenerte a mi lado, de verdad yo si me miro casandome contigo y formando una familia tan bonita con una niña preciosa como té con esos ojos tan lindos como los que tienes tú mi amor, te quiero dar las gracias poor todo el empeño que haz puesto de tu parte para que nuestra relación funcione y que sigamos creciendo juntos como pareja y como personas, te amo con todo mi corazón y espero que este regalo te guste tanto como a mí me gustó hacerlo para ti 🥹💕. Y también quiero que sepas que me siento muy afortunada de tener a alguien como tú en mi vida, alguien que me hace sentir amada y valorada todos los días. Gracias por ser mi compañero, mi confidente y mi mejor amigo. Te amo con todo mi corazón y estoy emocionada por todo lo que nos espera en el futuro juntos. Espero seguir compartiendo cada día contigo miamor porque de verdad yo también te amo mucho y siempre estaré para ti cuando me necesites y cuando no puedas más, seré tu sostén para que no desmayes amor, siempre estaré ahí contigo, en las buenas, en las malas y en las peores, porque lo que he aprendido de nuestra relación es que juntos somos invencibles y seguir así miamor 🎄❤️✨"
   },
   {
     dia: 24,
     titulo: "¡Feliz Nochebuena, mi amor! 🎄🎁",
-    mensaje: "¡Llegamos al día 24! Gracias por abrir cada puertita conmigo. Eres el mejor regalo que me pudo dar este año.\n\nPista de tu regalo físico: (Escribe aquí una pista divertida de dónde está escondido su regalo o cuándo se lo darás)."
+    mensaje: "¡Llegamos al día 24! Gracias por abrir cada puertita conmigo. Eres el mejor regalo que me pudo dar Dios, ponerte en mi camino y hacerme muy feliz, espero que tu también te sientas de la misma manera miamor, porque he puesto mucho empeño para mejorar cada día por ti, por mi y por nuestra relación para que sea nuestro lugar seguro y tengas a donde acudir siempre miamor, yo siempre estaré aquí para ti, nunca lo olvides 🥹💚✨.\n\nPista de tu regalo: Es pequeña, cabe en la palma de tu mano y promete acompañarte en cada salida y en cada plan del próximo año."
   }
 ];
 

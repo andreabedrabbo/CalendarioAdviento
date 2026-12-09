@@ -147,7 +147,7 @@ const sorpresas = [
   {
     dia: 24,
     titulo: "¡Feliz Nochebuena, mi amor! 🎄🎁",
-    mensaje: "¡Llegamos al día 24! Gracias por abrir cada puertita conmigo. Eres el mejor regalo que me pudo dar Dios, ponerte en mi camino y hacerme muy feliz, espero que tu también te sientas de la misma manera miamor, porque he puesto mucho empeño para mejorar cada día por ti, por mi y por nuestra relación para que sea nuestro lugar seguro y tengas a donde acudir siempre miamor, yo siempre estaré aquí para ti, nunca lo olvides 🥹💚✨.\n\nPista de tu regalo: Es pequeña, cabe en la palma de tu mano y promete acompañarte en cada salida y en cada plan del próximo año."
+    mensaje: "¡Llegamos al día 24! Gracias por abrir cada puertita conmigo. Eres el mejor regalo que me pudo dar Dios, ponerte en mi camino y hacerme muy feliz y demostrarme de todas las formas tu amor, espero que tu también te sientas de la misma manera miamor, porque he puesto mucho empeño para mejorar cada día por ti, por mi y por nuestra relación para que sea nuestro lugar seguro y tengas a donde acudir siempre miamor, yo siempre estaré aquí para ti, nunca lo olvides 🥹💚✨.\n\nPista de tu regalo: Es pequeña, cabe en la palma de tu mano y promete acompañarte en cada salida y en cada plan del próximo año."
   }
 ];
 

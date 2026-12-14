@@ -88,9 +88,10 @@ const sorpresas = [
     vale: "1 Pase de 'Hoy digo que sí' en nuestra próxima salida."
   },
   {
+  
     dia: 14,
-    titulo: "Galería de fotos prohibidas 🤫",
-    mensaje: "Las fotos que jamás subiríamos a Instagram ni a ninguna red social, pero que son las que más me hacen reír y las que más guardo con cariño.",
+    titulo: "Mi foto favorita de ti 🌙✨",
+    mensaje: "Hay fotos que gustan por cómo se ven, y esta me encanta por lo que me hace sentir.\n\nAl igual que la luna, tú me das una paz muy bonita y sigo sintiendo que fuiste una señal de que Dios te puso en mi camino 🥺🩷.",
     imagenSorpresa: "img/sorpresa-14.jpg"
   },
   {
